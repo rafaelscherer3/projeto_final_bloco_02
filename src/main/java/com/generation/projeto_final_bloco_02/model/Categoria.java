@@ -5,6 +5,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.util.List;
+import jakarta.persistence.OneToMany;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "tb_categorias")
@@ -16,12 +19,27 @@ public class Categoria {
 	
 	private String nome;
 
+	public List<Produto> getProduto() {
+		return produto;
+	}
+
+	public void setProduto(List<Produto> produto) {
+		this.produto = produto;
+	}
+
 	private String descricao;
 
+	
+	@OneToMany(mappedBy = "categoria")
+	@JsonIgnoreProperties("categoria")
+	private List<Produto> produto;
+
+	
 	public Long getId() {
 		return id;
 	}
-
+	
+	
 	public void setId(Long id) {
 		this.id = id;
 	}
@@ -42,4 +60,5 @@ public class Categoria {
 		this.descricao = descricao;
 	}
 
+	
 }
